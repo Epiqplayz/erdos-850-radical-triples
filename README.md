@@ -1,5 +1,7 @@
 # Project OMEGA-850: Structural Obstructions, Exact Heavy-Element Certificates, and Lean 4 Formalization for Erdős Problem #850
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641496.svg)](https://doi.org/10.5281/zenodo.24641496)
+
 **Author:** Nawaf Mujtaba  
 **Status of Erdős Problem #850:** **OPEN** (https://www.erdosproblems.com/850).  
 This repository preserves all independently verified unconditional theorems, exact computational certificates, and machine-checked Lean 4 formalizations produced during Rounds 1–3 of Project OMEGA-850 (44 AI investigations audited; all refuted/erroneous claims stripped).
