@@ -1,0 +1,33 @@
+'Omega850.d_quad_identity' depends on axioms: [propext, Quot.sound]
+'Omega850.quad_shift' depends on axioms: [propext, Quot.sound]
+'Omega850.k_quad_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.qs_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.k_quad_identity_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.k_quad_identity_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.prime_dvd_rad_of_prime_dvd_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.prime_dvd_rad_shift_of_prime_dvd_div_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.odd_prime_not_dvd_div_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.sqrad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.sqrad_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.sqrad_dvd_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.prime_dvd_sqrad_of_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.pow_dvd_of_prime_dvd_sqrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.powerful_iff_sqrad_eq_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.one_of_dvd_of_coprime' depends on axioms: [propext, Quot.sound]
+'Omega850.one_of_dvd_mul_of_coprime' depends on axioms: [propext, Quot.sound]
+'Omega850.powerful_of_R_eq_sqrad_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.erdos850_upto_2000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ erdos850_upto_2000._native.native_decide.ax_1_1]
+'Omega850.erdos850_upto_1_000_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ erdos850_upto_1_000_000._native.native_decide.ax_1_1]
+'Omega850.omega850_radical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.t6_k_parametrization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.t2_lcm_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.t2_lcm_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.mul_dvd_of_coprime' depends on axioms: [propext, Quot.sound]
+'Omega850.coprime_sqrad_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega850.sqrad_triple_dvd_R' depends on axioms: [propext, Classical.choice, Quot.sound]

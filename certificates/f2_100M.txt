@@ -1,0 +1,8 @@
+N=100000000
+all-nonsquarefree triples:      1863390  (even y: 1206449, odd y: 656941)
+triples with R < y:             0
+k=1 solutions (x = y-R >= 1):   0
+all-powerful (Erdos-Mollin-Walsh) triples: 0
+min Mp = R/B (uniform def):     3  at y=48
+Mp == 1 occurrences:            0
+min M = R/(A0A1A2) (when integral): 3  at y=48  (integrals: even 1206449, odd 656941)

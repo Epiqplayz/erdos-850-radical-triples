@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{charter}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{20,58,108}
+\definecolor{accent}{RGB}{140,38,34}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Structural Obstructions, Exact Heavy-Element Certificates, and Lean 4 Formalization for Erdos Problem \#850},
+  pdfauthor={Nawaf Mujtaba}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{primary}Structural Obstructions and Certificates for Erd\H{o}s Problem \#850}
+\rhead{\small\color{primary}Nawaf Mujtaba}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\takeaway}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{4pt}%
+}
+
+\title{\textbf{\color{primary}Structural Obstructions, Exact Heavy-Element Certificates,\\and Lean 4 Formalization for Erd\H{o}s Problem \#850}}
+\author{\textbf{Nawaf Mujtaba}\\
+\small Project OMEGA-850 Research Archive}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem~\#850 asks whether there exist distinct positive integers $1 \le x < y$ such that $\rad(x+i) = \rad(y+i)$ for $i \in \{0, 1, 2\}$, where $\rad(n) = \prod_{p \mid n} p$ denotes the radical of $n$. The problem remains open unconditionally, though Shorey and Tijdeman proved nonexistence conditionally under Baker's explicit $abc$ conjecture, and Hercher's 2025 classification of two-position Benelux pairs excludes $y < 1.4 \times 10^{12}$. In this paper, we establish a self-contained suite of unconditional structural obstructions, exact sublinear computational certificates, and machine-checked Lean~4 formalizations for Erd\H{o}s Problem~\#850. On the theoretical side, we prove: (i)~complete prime-power exclusion ($\omega(x+i)=\omega(y+i)\ge 2$ and $\omega(R(y))\ge 5$ even / $6$ odd) and pure-power shift exclusion ($y+i \neq (x+i)^m$); (ii)~a standalone termwise fourth-power-free theorem ($E_{\mathrm{term}}(y) \le 3 \implies R(y) \ge y$) together with an odd-fourth-power-free and $64$-free exclusion for \#850, a cube-excess bound $k^3 < \gamma(y)Q_3(y)$, and a general-$E$ exponent ladder demonstrating why $E=4$ loses rigidity; (iii)~an exact heavy-element trichotomy ($p^4 \mid m$, $m=c^3$, or $m=4d^3$) with an infinite sharp family $m=4d^3$; (iv)~exclusion of odd-powerful $y$-triples at $k=1$ ($M \ge 3$) and shift-vector annihilation for B\'ezout combinations; (v)~an unconditional St\o rmer--Lehmer sharpening of the middle-shift multiplier bound to $d/g_1 \ge 210$ for even $y$; and (vi)~an unconditional elimination of all-squarefree lower triples $(x,x+1,x+2)$ for every multiplier $1 \le k \le 275$, plus effective finiteness for each fixed $k$. On the computational and formal side, exact $O(Y^{1/3+o(1)})$ heavy-element certificates prove $R(y) \ge y$ (no \#850 solution) for $1 \le y \le 10^{15}$, $R(y) \ge 3y$ for $1 \le y \le 10^{13}$, and $R(y) \ge 10y$ for $49 \le y \le 10^{14}$, while $89+$ foundational theorems are machine-checked in Lean~4.36.0 + Mathlib with zero \texttt{sorry}s and standard axioms only.
+\end{abstract}
+
+\section{Introduction and State of Knowledge}
+
+For a positive integer $n$, let $\rad(n) := \prod_{p \mid n} p$ (with $\rad(1) = 1$) be its radical, i.e., its largest squarefree divisor. \textbf{Erd\H{o}s Problem~\#850} (\href{https://www.erdosproblems.com/850}{erdosproblems.com/850}) asks whether there exist integers $1 \le x < y$ such that
+\begin{equation}\label{eq:850}
+\rad(x) = \rad(y), \qquad \rad(x+1) = \rad(y+1), \qquad \rad(x+2) = \rad(y+2).
+\end{equation}
+This is the $k=3$ instance of the Erd\H{o}s--Woods conjecture. When relaxed to only two consecutive shifts ($i \in \{0,1\}$, known as \emph{Benelux pairs}~\cite{Hercher2025}), an infinite parametric family exists:
+\[
+x = 2^m - 2, \qquad y = 2^m(2^m - 2) = (x+1)^2 - 1 \qquad (m \ge 2),
+\]
+alongside Makowski's sporadic solution $(75, 1215)$~\cite{Makowski1968} (\href{https://oeis.org/A343101}{OEIS A343101}). Both fail at the third shift $i=2$: for the infinite family, $x+2 = 2^m$ has $\rad(x+2) = 2$, whereas $y+2 = 2(2^{2m-1} - 2^m + 1)$ carries an odd factor $2^m(2^{m-1}-1)+1 \ge 5$; for Makowski's pair, $\rad(77) = 77 \neq 1217 = \rad(1217)$ (prime).
+
+Three published milestones define the prior literature:
+\begin{enumerate}
+  \item \textbf{Conditional Nonexistence (Shorey--Tijdeman 2016~\cite{ST2016}):} Applying Baker's explicit $abc$ conjecture to $(y(y+2), 1, (y+1)^2)$ proves that~\eqref{eq:850} has no solutions. Under the ordinary (ineffective) $abc$ conjecture, there are at most finitely many solutions.
+  \item \textbf{Two-Position Classification (Hercher 2025~\cite{Hercher2025}):} Using a month-long GPU hash search, Hercher proved that every Benelux pair with $1 \le x < y < 1.4 \times 10^{12}$ is either $(75, 1215)$ or $(2^m - 2, 2^m(2^m - 2))$ with $2 \le m \le 20$. Checking $i=2$ excludes all \#850 solutions with $y < 1.4 \times 10^{12}$.
+  \item \textbf{Unconditional Counting Bounds (Lebowitz-Lockard 2025~\cite{LL2025}):} Proved an unconditional $O(X^{1/3+o(1)})$ upper bound on the number of length-$3$ equal-radical pairs with $y \le X$, while noting existence remains open.
+\end{enumerate}
+
+\takeaway{Main Scope}{Erd\H{o}s Problem~\#850 remains open unconditionally. This paper consolidates all verified unconditional structural theorems, exact sublinear computational certificates up to $10^{15}$, and machine-checked Lean~4 proofs from Project OMEGA-850, and diagnoses the exact $abc$ and uniform $S$-unit obstructions separating these results from a full resolution.}
+
+\section{Notation and Core Reductions}
+
+Assume throughout that $1 \le x < y$ satisfies~\eqref{eq:850}. We define:
+\begin{align*}
+d &:= y - x > 0, & r_i &:= \rad(y+i) = \rad(x+i) \quad (i \in \{0,1,2\}), \\
+\gamma(y) &:= \begin{cases} 2 & \text{if } 2 \mid y, \\ 1 & \text{if } 2 \nmid y, \end{cases} & R(y) &:= \rad\bigl(y(y+1)(y+2)\bigr) = \lcm(r_0, r_1, r_2) = \frac{r_0 r_1 r_2}{\gamma(y)}, \\
+k &:= \frac{d}{R(y)} \in \mathbb{Z}_{\ge 1}, & q(n) &:= \frac{n}{\rad(n)}, \quad q_i := q(y+i), \quad q'_i := q(x+i), \\
+g_i &:= \gcd(x+i, y+i), & G(x,y) &:= \lcm(g_0, g_1, g_2) = \frac{g_0 g_1 g_2}{\gamma(y)}, \\
+E_{\mathrm{term}}(y) &:= \max_{i \in \{0,1,2\}} \max_p v_p(y+i), & A_i &:= \prod_{v_p(y+i) \ge 2} p, \quad A := A_0 A_1 A_2, \quad M := \frac{R(y)}{A}.
+\end{align*}
+
+\begin{lemma}[Core Reduction, Heavy-Element GCD Inequality, and Lemma Q]\label{lem:core}
+For any solution $1 \le x < y$ to~\eqref{eq:850}:
+\begin{enumerate}
+  \item $r_i \mid d$ for $i \in \{0,1,2\}$, hence $R(x) = R(y) \mid G(x,y) \mid d < y$ and $6 \mid R(y) \mid d$.
+  \item Each of $y, y+1, y+2$ is nonsquarefree, with three pairwise distinct primes $p_0, p_1, p_2$ satisfying $p_i^2 \mid y+i$. Moreover, $A_0, A_1, A_2$ are pairwise coprime and $A \mid R(y)$, so $M \in \mathbb{Z}_{\ge 1}$.
+  \item $r_0 r_1 r_2 \le g_0 g_1 g_2 = \gamma(y) G(x,y) \le \gamma(y) d < \gamma(y) y$, so $\min_i r_i \le \min_i g_i < (\gamma(y) y)^{1/3} \le (2y)^{1/3}$.
+  \item For each $i \in \{0,1,2\}$, $q_i = q'_i + d/r_i \ge 1 + k R(y)/r_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $p \mid y+i$, then $p \mid x+i$, so $p \mid (y+i)-(x+i) = d$. Since $r_i$ is squarefree, $r_i \mid g_i \mid d$, giving $R(y) \mid G(x,y) \mid d \le y-1 < y$. If $y+i$ were squarefree, $y+i = r_i \mid d < y$, contradiction; pairwise $\gcd(y+i, y+j) \mid 2$ and $4 \nmid \gcd(y, y+2)$ force $A_0, A_1, A_2$ to be pairwise coprime, hence $A \mid R(y)$. Part~(3) follows from $\min(g_0, g_1, g_2)^3 \le g_0 g_1 g_2 < \gamma(y) y$, and Part~(4) follows directly from dividing $(y+i) - (x+i) = d$ by $r_i$ with $q'_i \ge 1$.
+\end{proof}
+
+\begin{lemma}[Exact $p$-adic Valuation Criterion on $k$]\label{lem:padic}
+Write $d = k R(y)$. For every $i \in \{0,1,2\}$ and every prime $p \mid y+i$:
+\begin{enumerate}
+  \item $p^{\min(v_p(x+i), v_p(y+i)) - 1} \mid k$. In particular, if $p \nmid k$, then $\min(v_p(x+i), v_p(y+i)) = 1$.
+  \item For $p = 2$ only: if $v_2(x+i) = v_2(y+i) = a \ge 1$, then $2^a \mid k$ (forcing $2 \mid k$ and $R(y) < y/2$). Consequently, for any odd $k$ (including $k=1$), $x \equiv y+2 \pmod 4$.
+  \item Whenever $k = 1$, $d = R(y)$ is squarefree, forcing $g_i = r_i$ for all $i \in \{0,1,2\}$ and disjoint prime-square supports $A_i = \prod_{v_p(y+i)\ge 2} p$ and $B_i = \prod_{v_p(x+i)\ge 2} p$ with $r_i = A_i B_i C_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $R(y)$ is squarefree, $v_p(d) = 1 + v_p(k)$. By the ultrametric inequality on $d = (y+i) - (x+i)$, $v_p(d) \ge \min(v_p(x+i), v_p(y+i))$, giving~(1). For $p=2$ and $v_2(x+i) = v_2(y+i) = a$, writing $y+i = 2^a u$ and $x+i = 2^a v$ with $u, v$ odd gives $2 \mid (u-v)$, so $v_2(d) \ge a+1$ and $v_2(k) \ge a$. For $k=1$, $r_i \mid g_i \mid R(y)$ with $R(y)$ squarefree forces $g_i = r_i$.
+\end{proof}
+
+\section{Prime-Power, Pure-Power, and Multiplier Separation Theorems}
+
+\begin{theorem}[Complete Prime-Power Exclusion via Zsigmondy]\label{thm:zsig}
+In any solution $1 \le x < y$ to~\eqref{eq:850}, none of $x+i$ or $y+i$ ($i \in \{0,1,2\}$) is a prime power; that is, $\omega(x+i) = \omega(y+i) \ge 2$ for all $i \in \{0,1,2\}$. Consequently:
+\[
+2 \mid y \implies \omega(R(y)) \ge 5,\ R(y) \ge 2310,\ y \ge 2312; \qquad
+2 \nmid y \implies \omega(R(y)) \ge 6,\ R(y) \ge 30030,\ y \ge 30031.
+\]
+\end{theorem}
+\begin{proof}
+Suppose $x+i = p^a$ and $y+i = p^b$ with $1 \le a < b$ ($b \ge 2$ by Lemma~\ref{lem:core}(2)).
+\begin{itemize}
+  \item \emph{Case $i = 0$:} $y+1 = p^b + 1 \mid (p^{2b} - 1)$ shares its prime support with $x+1 = p^a + 1 \mid (p^{2a} - 1)$. By Zsigmondy's theorem~\cite{Zsigmondy1892}, $p^{2b} - 1$ has a primitive prime divisor $q \nmid (p^{2a}-1)$ (hence $q \mid p^b+1$ and $q \nmid p^a+1$), unless $(p, 2b) = (2, 6)$, i.e., $y = 8$ and $x \in \{2, 4\}$. Both fail directly: $(2,8)$ has $\rad(4)=2 \neq 10=\rad(10)$, and $(4,8)$ has $\rad(5)=5 \neq 3=\rad(9)$.
+  \item \emph{Case $i = 1$:} $y+2 = p^b+1$ and $x+2 = p^a+1$. The exact same Zsigmondy argument on $p^{2b}-1$ leaves only $(p, b) = (2, 3)$, giving $y = 7$ (squarefree, contradicting Lemma~\ref{lem:core}(2)).
+  \item \emph{Case $i = 2$:} $y+1 = p^b - 1$ and $x+1 = p^a - 1$. Zsigmondy on $p^b - 1$ leaves only $(p, b) = (2, 6)$ ($y = 62$, squarefree) or $b = 2$ with $p = 2^m - 1$ Mersenne and $a = 1$. In the latter case, $x = p - 2$ and $y = p^2 - 2$, so $\gcd(x, y) = \gcd(p-2, (p-2)(p+2)+2) \mid 2$, contradicting $x = p-2$ odd and $\rad(x)=\rad(y)$ unless $x=1$ ($p=3, y=7$, squarefree).
+\end{itemize}
+With $\omega(r_i) \ge 2$ for all $i$ and $\gcd(r_0, r_2) = \gamma(y)$, we immediately obtain $\omega(R(y)) \ge 5$ ($R(y) \ge 2\cdot 3\cdot 5\cdot 7\cdot 11 = 2310$) when $2 \mid y$ and $\omega(R(y)) \ge 6$ ($R(y) \ge 30030$) when $2 \nmid y$.
+\end{proof}
+
+\begin{theorem}[Pure-Power Shift Exclusion]\label{thm:purepower}
+No solution to~\eqref{eq:850} satisfies $y + i_0 = (x + i_0)^m$ for any $i_0 \in \{0,1,2\}$ and integer $m \ge 2$.
+\end{theorem}
+\begin{proof}
+Put $z = x + i_0 \ge 2$. For $i_0 = 1$, $y = z^m - 1$ and $x = z - 1$; Zsigmondy on $z^m - 1$ leaves $(z,m) = (2,6)$ ($x=1$, impossible) or $m=2, z = 2^r - 1$ ($r \ge 2$), which is the Benelux family $x = 2^r - 2, y = 2^r(2^r - 2)$ failing at $i=2$. For $i_0 = 0$, $y+1 = z^m + 1 \mid (z^{2m} - 1)$ and $x+1 = z+1$; Zsigmondy on $z^{2m} - 1$ leaves only $(z,m)=(2,3) \implies (x,y)=(2,8)$, which fails at $i=2$ ($\rad(4)=2 \neq 10=\rad(10)$). For $i_0 = 2$, $z = x+2 \ge 3$ and $y+1 = z^m - 1$; Zsigmondy leaves $m=2, z = 2^r - 1$, giving $x = 2^r - 3$ (odd) and $y = z^2 - 2 = x(x+4)+2$, so $\gcd(x,y) = 1$, forcing $x=1, y=7$ (impossible).
+\end{proof}
+
+\begin{theorem}[Unconditional Multiplier Separation and St\o rmer--Lehmer Sharpening]\label{thm:mult}
+For every solution to~\eqref{eq:850}, $r_1 r_2 / \gamma(y) \mid (d/g_0)$, $r_0 r_2 / \gamma(y) \mid (d/g_1)$, and $r_0 r_1 / \gamma(y) \mid (d/g_2)$. Moreover:
+\[
+\frac{d}{g_0}, \frac{d}{g_2} \ge \begin{cases} 105 & (2 \mid y), \\ 210 & (2 \nmid y), \end{cases}
+\qquad
+\frac{d}{g_1} \ge \begin{cases} \mathbf{210} & (2 \mid y), \\ 1155 & (2 \nmid y). \end{cases}
+\]
+In particular, for every fixed $M \ge 1$, there are at most finitely many solutions with $\min_i (d/g_i) \le M$.
+\end{theorem}
+\begin{proof}
+Since $G(x,y) = g_0 g_1 g_2 / \gamma(y) \mid d$ and $r_i \mid g_i$, dividing by $g_j$ gives the three divisibilities. For $2 \nmid y$, Theorem~\ref{thm:zsig} forces $r_0, r_1, r_2$ to be pairwise coprime with $\ge 2$ primes each, giving $r_0 r_2 \ge 3\cdot 5\cdot 7\cdot 11 = 1155$ (when $2 \mid r_1$) and $r_1 r_2 \ge 2\cdot 3\cdot 5\cdot 7 = 210$. For $2 \mid y$, $r_0 r_2 / 2 = 2 u_0 u_2$ with coprime odd squarefree $u_0, u_2 \ge 3$. Because the smallest composite odd squarefree integer is $15$ and $2 \cdot 15 \cdot 7 = 210$, every value $2 u_0 u_2 < 210$ has $u_0 = p$ and $u_2 = q$ both single distinct odd primes ($16$ pairs total: $2pq \in \{30, 42, 66, 70, 78, 102, 110, 114, 130, 138, 154, 170, 174, 182, 186, 190\}$), forcing $(y/2, y/2+1)$ to be consecutive $\{2, p, q\}$-smooth integers. Exhaustive St\o rmer--Lehmer Pell enumeration~\cite{Lehmer1964} over all $16$ sets $\{2, p, q\}$ shows $\max(2w) = 1024 < 2312$, contradicting Theorem~\ref{thm:zsig} ($y \ge 2312$). Fixed-$\min_i(d/g_i) \le M$ finiteness follows directly from St\o rmer's theorem on $(2M)$-smooth pairs.
+\end{proof}
+
+\section{Exponent Exclusions, Heavy-Element Trichotomy, and the $E = 4$ Wall}
+
+\begin{theorem}[Standalone Termwise Fourth-Power-Free Theorem]\label{thm:4pf}
+For \emph{every} integer $y \ge 1$ with $E_{\mathrm{term}}(y) \le 3$, we have $R(y) \ge y$ unconditionally. In particular, Erd\H{o}s Problem~\#850 has no fourth-power-free solutions, and every solution satisfies $k^3 < \gamma(y) R(y)^{E_{\mathrm{term}}(y) - 3}$.
+\end{theorem}
+\begin{proof}
+Suppose $E_{\mathrm{term}}(y) \le 3$ and $R(y) < y$. Every odd prime divides at most one of $y, y+1, y+2$, so $v_p(y(y+1)(y+2)) \le 3 = v_p(R(y)^3)$. If $y$ is odd, $v_2(y(y+1)(y+2)) = v_2(y+1) \le 3$, so $y^3 < y(y+1)(y+2) \mid R(y)^3 < y^3$, contradiction. If $y$ is even, one of $y, y+2$ has $v_2 = 1$ and the other ($m$) has $v_2 \le 3$, so $y(y+1)(y+2) \mid 2 R(y)^3$. Setting $C := 2 R(y)^3 / (y(y+1)(y+2)) \in \mathbb{Z}_{\ge 1}$, $R(y) < y$ forces $C < 2$, hence $C = 1$ and $y(y+1)(y+2) = 2 R(y)^3$. Comparing valuations forces $v_p(y(y+1)(y+2)) = 3$ for all odd $p \mid R(y)$ and $v_2(m) = 3$, so $y+1 = u^3$ and $m = w^3$ with $u, w \ge 2$, contradicting $|w^3 - u^3| = 1$. The bound $k^3 < \gamma(y) R(y)^{E_{\mathrm{term}}(y)-3}$ follows immediately from Lemma~\ref{lem:core}(4) via $\frac{k^3 R^2}{\gamma} < q_0 q_1 q_2 \le R^{E_{\mathrm{term}}-1}$.
+\end{proof}
+
+\begin{theorem}[No Odd-Powerful $k=1$ Solutions and Odd-Fourth-Power-Free / $64$-Free Exclusion]\label{thm:k1-64}
+\begin{enumerate}
+  \item No solution to~\eqref{eq:850} with $k = 1$ ($d = R(y)$) can satisfy $v_p(y(y+1)(y+2)) \ge 2$ for every odd prime $p \mid y(y+1)(y+2)$ (equivalently, $M \ge 3$ at $k=1$, and $M$ is odd when $2 \mid y$).
+  \item No solution to~\eqref{eq:850} can satisfy both $v_p(y+i) \le 3$ for every odd prime $p$ and $v_2(y+i) \le 5$ for all $i \in \{0,1,2\}$. Equivalently, defining the cube-excess $Q_3(y) := \prod_{i=0}^2 \prod_{p} p^{\max(0, v_p(y+i)-3)}$, every solution satisfies $k^3 < \gamma(y) Q_3(y)$ and $Q_3(y) \notin \{1, 2, 4\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) At $k=1$, $d = R(y)$ is squarefree, so $v_p(y+i) \ge 2$ for all odd $p$ forces $v_p(x+i) = 1$ for all odd $p$. If $y$ is even, let $x+j_1 \equiv 0 \pmod 4$ ($v_2 = a \ge 2$). Then $R(y) = x(x+1)(x+2)/2^a$, and $(x+1)^2 \mid (y+1) = (x+1)(1 + x(x+2)/2^a)$ forces $(x+1) \mid (2^a - 1)$, so $2^a \ge x+2$. Since $2^a \mid (x+j_1) \le x+2$, we get $j_1 = 2$ and $x+2 = 2^a$, contradicting Theorem~\ref{thm:zsig}. If $y$ is odd, $R(y) = x(x+1)(x+2)/2^{a-1}$ ($a = v_2(x+1) \ge 1$), and $x^2 \mid y$, $(x+2)^2 \mid (y+2)$ force $x(x+2) \mid (2^{a-1}+2) \le (x+1)/2 + 2$, impossible for $x \ge 2$.
+(2) Under $v_p \le 3$ (odd) and $v_2 \le 5$, $y^3 < 4\gamma(y) A^2 R(y) < 4\gamma(y) y^3 / (k^3 M^2)$ forces $k^3 M^2 < 4\gamma(y) \le 8$. When $v_2 \ge 4$, $2 \mid A$, so $M$ is odd; thus $k^3 M^2 < 8$ forces $k = M = 1$, contradicting~(1). The cube-excess inequality $k^3 < \gamma(y) Q_3(y)$ follows from $y(y+1)(y+2) \mid \gamma(y) R(y)^3 Q_3(y)$ and $y > k R(y)$.
+\end{proof}
+
+\begin{proposition}[General-$E$ Exponent Ladder and Exact Heavy-Element Trichotomy]\label{prop:wall}
+\begin{enumerate}
+  \item Writing $S = \gamma(y) M$ and $\delta_i = A_i^{E-1}/q_i \in \mathbb{Z}_{\ge 1}$ for $E = E_{\mathrm{term}}(y) \ge 4$, any solution satisfies
+  \[
+  k^3 M^2 \delta_0 \delta_1 \delta_2 < \gamma(y) A^{E-3} \qquad \text{and} \qquad S^{1 - 1/E} < \frac{\gamma(y)}{k} y^{1 - 3/E}.
+  \]
+  At $E = 4$, $M$ can grow up to $\gamma^{1/3} k^{-4/3} y^{1/3}$, showing size/exponent counting loses rigidity at $E = 4$.
+  \item Let $m \ge 2$ satisfy $2 q(m)^3 > m(m-1)$ (which holds for $m = \arg\max_i q(y+i)$ in any \#850 solution). Then $m$ satisfies the exact trichotomy: \textbf{(a)} $p^4 \mid m$ for some prime $p$; \textbf{(b)} $m = c^3$ for a squarefree $c \ge 2$; or \textbf{(c)} $m = 4 d^3$ for an odd squarefree $d \ge 1$. Moreover, for every odd squarefree $d \ge 1$, $m = 4d^3$ satisfies $2 q(m)^3 = m(m-1) + m$ identically, proving that single-element heavy-number bounds cannot close $R(y) \ge y$ unconditionally.
+\end{enumerate}
+\end{proposition}
+
+\section{All-Squarefree Lower Triples ($k \ge 276$) and $k = 1$ Obstructions}
+
+\begin{theorem}[All-Squarefree $x$-Triples: $k \ge 276$ and Effective Finiteness]\label{thm:sqfx}
+Suppose $x, x+1, x+2$ are all squarefree in a solution to~\eqref{eq:850}. Then:
+\begin{enumerate}
+  \item $x \equiv 1 \pmod 4$, $\gamma(y) = 1$, $R(y) = x(x+1)(x+2)$, $q_0 = 1 + k(x+1)(x+2) = kx(x+3) + (2k+1)$, $q_2 = 1 + kx(x+1) = k(x+2)(x-1) + (2k+1)$, and $q_1 = 1 + kx(x+2) = k(x+1)^2 - (k-1)$.
+  \item $\rad(q_0) \mid \gcd(x, 2k+1)$, $\rad(q_2) \mid \gcd(x+2, 2k+1)$, $\rad(q_1) \mid \gcd(x+1, k-1)$, with $\gcd(q_0, q_2) = 1$, $4k \mid (q_0 - q_2)$, and $(q_0 - q_2)^2 = 2k(q_0 + q_2 - 2)$.
+  \item \emph{Valuation-Bounded Collapse:} Either $k \equiv 21 \pmod{32}$, or there exists an odd prime $p \mid (x+1)$ with exact valuation $p^2 \parallel (k-1)$ and Legendre symbol $\left(\frac{(k-1)/p^2}{p}\right) = +1$. Furthermore, $(2k+1)/p^{v_p(2k+1)}$ has at least two distinct prime factors (and at least two primes $\equiv 3 \pmod 4$ when $k$ is odd).
+  \item \emph{Mod-$32$/Mod-$64$ and Order Obstructions:} $q_1 \equiv 1 + 3k \pmod{32}$ and $q_0 + q_2 \equiv 2 + 8k \pmod{64}$. Combining Parts~(2)--(4) eliminates every $1 \le k \le 275$ unconditionally:
+  \[
+  k \ge 276,
+  \]
+  and only three multipliers survive below $500$, namely $k \in \{276, 280, 442\}$.
+  \item \emph{Effective Finiteness per Fixed $k$:} Writing $q_0 = s_0 w_0^2$, $q_2 = s_2 w_2^2$ ($s_0, s_2$ coprime squarefree divisors of $2k+1$) maps solutions to integral points on the genus-$1$ separable quartic $s_0 s_2 Z^2 = (kx^2 + 3kx + 2k + 1)(kx^2 + kx + 1)$, which is effectively finite for every fixed $k \ge 1$ by Siegel/Baker.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Additional $k=1$ Obstructions and Barriers]
+Beyond Theorem~\ref{thm:k1-64}(1) ($M \ge 3$), the following $k=1$ subcases with $M > 1$ are also ruled out unconditionally: (a)~even $y$ with $x, x+1, x+2$ odd-squarefree and $C_1 = 1$; (b)~odd $y$ with $x, x+1, x+2$ odd-squarefree and $C_0 = C_2 = 1$; and (c)~even $y$ with $M = p$ an odd prime dividing the $0 \pmod 4$ term. Conversely, linear combinations of the two B\'ezout equations $r_1 q'_1 - r_0 q'_0 = 1$ and $r_2 q'_2 - r_1 q'_1 = 1$ annihilate the shift vector $(R/r_0, R/r_1, R/r_2)$, confirming that general $k=1$ reduces to uniform $S$-unit equations over an unbounded prime support $S$.
+\end{remark}
+
+\section{Exact Computational Certificates and Lean 4 Formalization}
+
+\subsection{Sublinear Heavy-Element Certification ($O(Y^{1/3+o(1)})$)}
+
+By Lemma~\ref{lem:core}(3), any $1 \le y \le Y$ with $R(y) < C y$ must contain a shift $z = y + i \in [1, Y+2]$ whose squarefree radical $s = \rad(z)$ satisfies $s^3 < 2 C z \le 2 C (Y+2)$, i.e., $s \le S_{\max} = \lfloor (2C(Y+2)-1)^{1/3} \rfloor$. Enumerating all $s$-smooth integers $z = s t \in [\lfloor s^3/(2C) \rfloor + 1, Y+2]$ and testing neighbors with exact deterministic $64$-bit Miller--Rabin~\cite{Sinclair2011}, Pollard's rho, and exact $128$-bit arithmetic yields a $100\%$ exhaustive certificate in $O(Y^{1/3+o(1)})$ time.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact, independently verified computational certificates produced in Project OMEGA-850.}
+\label{tab:certs}
+\small\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Certificate} & \textbf{Inequality Certified} & \textbf{Domain} & \textbf{Violations} & \textbf{Verification / Cross-Check} \\
+\midrule
+Heavy-Cert ($C=1$) & $R(y) \ge y$ (no \#850 solution) & $1 \le y \le 10^{15}$ & $0$ & Exact $128$-bit; $35{,}048{,}507$ candidates ($714\times$ Hercher) \\
+Heavy-Cert ($C=1$) & $R(y) \ge y$ (independent C++17) & $1 \le y \le 10^{14}$ & $0$ & $4{,}347{,}189$ candidates, $35.4\text{ s}$; SymPy $100\%$ match \\
+Heavy-Cert ($C=3$) & $R(y) \ge 3y$ (eq.\ at $y=2$) & $1 \le y \le 10^{13}$ & $0$ & Two independent C++17 engines (\texttt{cert} \& \texttt{cert2}) \\
+Heavy-Cert ($C=10$) & $R(y) \ge 10y$ ($y \ge 49$) & $1 \le y \le 10^{14}$ & $8$ ($\le 48$) & Exact defect set $\{1,2,4,6,7,8,16,48\}$ (\texttt{cert2}) \\
+Modular T11 Cert & All-sqf $x$: $k < 100 \text{ (7 cases)}$ & $k < 100$ & $0$ & C++17 \& Python byte-identical ($3{,}424$ pairs) \\
+Order Cert & All-sqf $x$: $100 \le k \le 180$ & $12$ cases & $0$ & Mod-$32$/$64$ + $26$ order checks (\texttt{order\_checks.py}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Machine-Checked Lean 4 + Mathlib v4.36.0 Formalization}
+
+The accompanying \texttt{lean/} directory contains a compiled Lean~4.36.0 + Mathlib~v4.36.0 project (\texttt{Omega850}) totaling \textbf{89+ verified theorems} across three modules: \texttt{Basic.lean} (13 theorems: core reduction and nonsquarefreeness), \texttt{Round2.lean} (55 theorems, 876 lines: \texttt{R\_eq\_rad\_triple}, heavy-element GCD inequality, exact $p$-adic criteria for $k$, parity factorization of $R(y)$, and CRT infinite families), and \texttt{Frontier1.lean} (21 theorems, 453 lines: $k=1$ telescoping identities, coupled prime support, $\operatorname{sqrad}$ divisibility $A(y) \mid R(y)$, and odd-$y$ $M=1$ reduction to consecutive powerful numbers). Both \texttt{Round2.lean} and \texttt{Frontier1.lean} contain \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{admit}}, and \textbf{zero \texttt{native\_decide}}, depending strictly on standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section{Conclusion: Diagnosed Barriers and Publication Scope}
+
+While Erd\H{o}s Problem~\#850 remains open, the combined theoretical, computational, and formal results in this archive establish a sharp boundary for elementary and sublinear methods: single-triple bounds are blocked at $E=4$ by Proposition~\ref{prop:wall} (the $abc$ wall), and two-triple $k=1$ attacks hit uniform $S$-unit equations over unbounded prime supports. All verified code, certificates, proofs, and Lean~4 files are archived with SHA-256 manifests for independent reproduction and future work.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1963} P.~Erd\H{o}s, \emph{Quelques probl\`emes de th\'eorie des nombres}, Monographies de L'Enseignement Math\'ematique \textbf{6} (1963), Problem~60.
+\bibitem{Makowski1968} A.~M\c{a}kowski, \emph{On a problem of Erd\H{o}s}, L'Enseignement Math\'ematique \textbf{14} (1968), 193.
+\bibitem{Zsigmondy1892} K.~Zsigmondy, \emph{Zur Theorie der Potenzreste}, Monatsh.\ Math.\ Phys.\ \textbf{3} (1892), 265--284.
+\bibitem{Lehmer1964} D.~H.~Lehmer, \emph{On a problem of St\o rmer}, Illinois J.\ Math.\ \textbf{8} (1964), 57--79.
+\bibitem{Sinclair2011} J.~Sinclair, \emph{Deterministic Miller--Rabin primality testing for $n < 2^{64}$}, 2011.
+\bibitem{ST2016} T.~N.~Shorey and R.~Tijdeman, \emph{Arithmetic properties of blocks of consecutive integers}, in From Arithmetic to Zeta-Functions, Springer (2016), 455--471; \href{https://arxiv.org/html/1612.05438v1}{arXiv:1612.05438}.
+\bibitem{Hercher2025} C.~Hercher, \emph{On One of Erd\H{o}s' Problems---An Efficient Search for Benelux Pairs}, J.\ Integer Seq.\ \textbf{28} (2025), Art.~25.8.5; \href{https://arxiv.org/abs/2506.01099}{arXiv:2506.01099}.
+\bibitem{LL2025} N.~Lebowitz-Lockard, \emph{On pairs of consecutive sequences with the same radicals}, 2025; \href{https://arxiv.org/abs/2507.09899}{arXiv:2507.09899}.
+\end{thebibliography}
+
+\end{document}

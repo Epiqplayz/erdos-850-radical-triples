@@ -1,0 +1,8 @@
+k=37 p=3 q=5 modulus=27 cycle_p=3 cycle_q=18 checked=54 hits=0
+k=45 p=7 q=13 modulus=1421 cycle_p=8 cycle_q=14 checked=112 hits=0
+k=61 p=3 q=41 modulus=9 cycle_p=2 cycle_q=6 checked=12 hits=0
+k=76 p=3 q=17 modulus=27 cycle_p=3 cycle_q=6 checked=18 hits=0
+k=77 p=5 q=31 modulus=2525 cycle_p=26 cycle_q=25 checked=650 hits=0
+k=85 p=3 q=19 modulus=189 cycle_p=8 cycle_q=6 checked=48 hits=0
+k=93 p=11 q=17 modulus=8349 cycle_p=23 cycle_q=110 checked=2530 hits=0
+candidates=7 total_pairs_checked=3424 all_obstructed=yes

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Project OMEGA-850: Structural Obstructions, Exact Heavy-Element Certificates, and Lean 4 Formalization for Erdős Problem #850"
+message: "If you use these theorems, certificates, or Lean 4 formalizations, please cite this repository."
+type: software
+authors:
+  - family-names: "Mujtaba"
+    given-names: "Nawaf"
+    alias: "Epiqplayz"
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+keywords:
+  - "Erdos Problem 850"
+  - "number theory"
+  - "radical"
+  - "abc conjecture"
+  - "Lean 4"
+  - "computational certification"

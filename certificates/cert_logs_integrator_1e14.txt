@@ -1,0 +1,37 @@
+=== RUN 1: C=1, Y=10^14 (R(y) >= y, No Erdos #850 solution with y <= 10^14) ===
+=== PROJECT OMEGA-850 HEAVY-ELEMENT EXACT CERTIFICATE ===
+Domain: 1 <= y <= 100000000000000, Threshold: R(y) < 1 * y
+S_max = 58480, squarefree s count = 35550
+Heavy candidates z checked = 4347189
+Neighbor-1 factorizations  = 12030454
+Neighbor-2 factorizations  = 10061
+Violations (R(y) < 1*y)  = 0
+Wall time (2 threads): 35.4389 s
+
+=== RUN 2: C=3, Y=10^13 (R(y) >= 3y for all 1 <= y <= 10^13) ===
+=== PROJECT OMEGA-850 HEAVY-ELEMENT EXACT CERTIFICATE ===
+Domain: 1 <= y <= 10000000000000, Threshold: R(y) < 3 * y
+S_max = 39148, squarefree s count = 23792
+Heavy candidates z checked = 2254098
+Neighbor-1 factorizations  = 6250709
+Neighbor-2 factorizations  = 17155
+Violations (R(y) < 3*y)  = 0
+Wall time (2 threads): 14.3354 s
+
+=== RUN 3: C=10, Y=10^12 (All 1 <= y <= 10^12 with R(y) < 10y) ===
+=== PROJECT OMEGA-850 HEAVY-ELEMENT EXACT CERTIFICATE ===
+Domain: 1 <= y <= 1000000000000, Threshold: R(y) < 10 * y
+S_max = 27144, squarefree s count = 16503
+Heavy candidates z checked = 1192185
+Neighbor-1 factorizations  = 3312253
+Neighbor-2 factorizations  = 32246
+Violations (R(y) < 10*y)  = 8
+  HIT: y=1 R(y)=6 R/y=6
+  HIT: y=2 R(y)=6 R/y=3
+  HIT: y=4 R(y)=30 R/y=7.5
+  HIT: y=6 R(y)=42 R/y=7
+  HIT: y=7 R(y)=42 R/y=6
+  HIT: y=8 R(y)=30 R/y=3.75
+  HIT: y=16 R(y)=102 R/y=6.375
+  HIT: y=48 R(y)=210 R/y=4.375
+Wall time (2 threads): 6.00941 s

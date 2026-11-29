@@ -1,0 +1,9 @@
+[cert2] N=100000000000000 T=10 M=100000000000002 pi(sqrt(M))=664579
+CERT-T N=100000000000000 T=10
+powerful_s=21663502
+raw_candidates=36237403 discarded_exact=27367249 true_candidates=8870154 l1_assertions_passed=8870154
+y_exactly_checked=26610461 failing=16
+failing_y_list: 1 2 4 6 7 8 16 48
+min_R_over_y_among_flagged=3.000000 at y=2
+wall_seconds=1523.81
+exit=1

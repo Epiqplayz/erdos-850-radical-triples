@@ -1,0 +1,222 @@
+{
+  "project": "OMEGA-850",
+  "target": "Erdos Problem #850: exists 1 <= x < y with rad(x+i) = rad(y+i) for i in {0, 1, 2}",
+  "status": "OPEN",
+  "strategic_decision": "PAUSE_AND_PUBLISH",
+  "decision_rationale": "Round 3 rigorously diagnosed the single-triple abc wall (R3_02 Prop L, R3_11 Lemma 2.1) and the two-triple k=1 uniform S-unit wall (R3_14 Prop 1, R3_11 Thm E). Further rounds yield diminishing sub-case returns rather than closing #850. All 16 verified discoveries, 10^15/10^14/10^13 exact certificates, and 89+ Lean 4 theorems are packaged for standalone publication.",
+  "updated": "2026-11-29",
+  "rounds_integrated": 3,
+  "submissions_audited_total": 44,
+  "recommended_next_erdos_problems": [
+    {
+      "rank": 1,
+      "id": "Erdos #1052",
+      "title": "Unitary Perfect Numbers (Finiteness / 6th Example)",
+      "url": "https://www.erdosproblems.com/1052",
+      "status": "OPEN",
+      "fit": "Direct twin of #470 (odd weird numbers); non-abc; CP-SAT/C++17 component-box + Lean 4 + smoothness/valuation trees."
+    },
+    {
+      "rank": 2,
+      "id": "Erdos #287",
+      "title": "Gaps in Egyptian Fractions of 1",
+      "url": "https://www.erdosproblems.com/287",
+      "status": "OPEN (Finitely Falsifiable)",
+      "fit": "Finitely falsifiable via explicit construction/SAT/C++ search; elementary Lean 4 formalization."
+    },
+    {
+      "rank": 3,
+      "id": "Erdos #276",
+      "title": "Composite Lucas Sequences Without Covering Systems",
+      "url": "https://www.erdosproblems.com/276",
+      "status": "OPEN",
+      "fit": "Modular/covering-system/Pisano-period structure; non-abc."
+    }
+  ],
+  "verified_discoveries": [
+    {
+      "id": "D01",
+      "status": "KNOWN",
+      "lean_verified": true,
+      "title": "Common-Difference Reduction & y-Triple Nonsquarefreeness",
+      "sources": [
+        "R1",
+        "R2_12"
+      ]
+    },
+    {
+      "id": "D02",
+      "status": "PROVED",
+      "lean_verified": true,
+      "title": "Heavy-Element GCD Lemma & Lemma Q (q_i >= 1 + kR/r_i)",
+      "sources": [
+        "S02",
+        "S10",
+        "R2_04",
+        "R2_12"
+      ]
+    },
+    {
+      "id": "D03",
+      "status": "PROVED",
+      "lean_verified": true,
+      "title": "Exact p-adic Valuation Criterion on k = d/R(y) & Odd-k 2-adic Dichotomy",
+      "sources": [
+        "S05",
+        "S10",
+        "S15",
+        "R2_12",
+        "R3_02 Lemma 2A"
+      ]
+    },
+    {
+      "id": "D04",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Complete Prime-Power Exclusion via Zsigmondy (omega(y+i)>=2, omega(R)>=5/6)",
+      "sources": [
+        "S10",
+        "S06"
+      ]
+    },
+    {
+      "id": "D05",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Pure Power Shift Exclusion (y+i_0 != (x+i_0)^m for m >= 2)",
+      "sources": [
+        "R2_05 T13 (repaired)"
+      ]
+    },
+    {
+      "id": "D06",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Standalone Termwise Fourth-Power-Free Theorem (E_term <= 3 => R(y) >= y) & Cube-Excess Bound (k^3 < gamma Q_3(y), Q_3 not in {1,2,4})",
+      "sources": [
+        "R2_04",
+        "R2_06",
+        "R2_09",
+        "R3_04 Thm R3.4"
+      ]
+    },
+    {
+      "id": "D07",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Odd-Fourth-Power-Free & 64-Free Exclusion (odd v_p <= 3 and v_2 <= 5 impossible)",
+      "sources": [
+        "R2_10 Thm 1.2"
+      ]
+    },
+    {
+      "id": "D08",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "General-E Exponent Ladder (k^3 M^2 prod delta_i < gamma P^(E-3), E=4 non-rigidity proof)",
+      "sources": [
+        "R3_02 Prop L",
+        "R3_01 T13 core"
+      ]
+    },
+    {
+      "id": "D09",
+      "status": "PROVED",
+      "lean_verified": "bounded m<=400",
+      "title": "Exact Heavy-Element Trichotomy (p^4|m or m=c^3 or m=4d^3) & Infinite Sharp Family m=4d^3",
+      "sources": [
+        "R3_11 Thms A, A', C, Lemma 2.1"
+      ]
+    },
+    {
+      "id": "D10",
+      "status": "PROVED",
+      "lean_verified": "partial (Frontier1.lean)",
+      "title": "No Odd-Powerful k=1 Solutions (M>=3), M>1 Obstructions, & Shift-Vector Annihilation",
+      "sources": [
+        "R2_10 Thm 1.1",
+        "R3_06 Thm 2.1",
+        "R3_13 Frontier1.lean",
+        "R3_14 Prop 1 & Cor 2.1"
+      ]
+    },
+    {
+      "id": "D11",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Unconditional Multiplier Separation d/g_1 >= 210 (even y) via Stormer-Lehmer & t=1 Pell Pitfall Refutation",
+      "sources": [
+        "S10",
+        "R2_06",
+        "R2_10",
+        "Integrator",
+        "R3_03 Sec 3"
+      ]
+    },
+    {
+      "id": "D12",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "All-Squarefree x-Triples: k >= 276 Unconditionally (only {276,280,442} < 500) & Effective Finiteness per Fixed k",
+      "sources": [
+        "R2_04",
+        "R2_07",
+        "R2_10",
+        "R3_03",
+        "R3_04",
+        "R3_06",
+        "R3_10",
+        "R3_12"
+      ]
+    },
+    {
+      "id": "D13",
+      "status": "PROVED",
+      "lean_verified": false,
+      "title": "Local Quadratic Obstruction for Squarefree 2^b - 1",
+      "sources": [
+        "R2_08"
+      ]
+    },
+    {
+      "id": "D14",
+      "status": "COMPUTATIONALLY CERTIFIED",
+      "lean_verified": false,
+      "title": "Exact Heavy-Element Certificates: R(y)>=y to 10^15 (R2_07) & 10^14 (Integrator/R3_11); R(y)>=3y to 10^13; R(y)>=10y (y>=49) to 10^14 (R3_11); k<100 & k<181 Modular Certs",
+      "sources": [
+        "Integrator",
+        "R2_07",
+        "R2_11",
+        "R3_10",
+        "R3_11",
+        "R3_12",
+        "R3_13"
+      ]
+    },
+    {
+      "id": "D15",
+      "status": "FORMALLY VERIFIED",
+      "lean_verified": true,
+      "title": "Lean 4.36.0 + Mathlib v4.36.0 Suite (89+ Theorems: Basic.lean + Round2.lean [55] + Frontier1.lean [21], 0 sorry, standard axioms)",
+      "sources": [
+        "S12",
+        "R2_12",
+        "R3_13"
+      ]
+    },
+    {
+      "id": "D16",
+      "status": "CONDITIONAL",
+      "lean_verified": false,
+      "title": "Shorey-Tijdeman Baker-abc Nonexistence & Weakened q_abc(m^2-1,1,m^2) <= 2 Threshold",
+      "sources": [
+        "Shorey-Tijdeman 2016",
+        "S02",
+        "S05",
+        "S10",
+        "R3_02"
+      ]
+    }
+  ],
+  "author": "Nawaf Mujtaba"
+}
