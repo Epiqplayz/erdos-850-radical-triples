@@ -6,6 +6,11 @@ authors:
   - family-names: "Mujtaba"
     given-names: "Nawaf"
     alias: "Epiqplayz"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24641496"
+    description: "Zenodo archive DOI"
+repository-code: "https://github.com/Epiqplayz/erdos-850-radical-triples"
 version: "1.0.0"
 date-released: "2026-11-29"
 license: MIT
